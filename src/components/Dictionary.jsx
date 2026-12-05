@@ -26,6 +26,8 @@ import SpeakPractice from './SpeakPractice'
 import ConjugatorView from './ConjugatorView'
 import VocabBookView from './VocabBookView'
 import SongView from './SongView'
+import WorksheetView from './WorksheetView'
+import { worksheets } from '../data/worksheets'
 import { songs } from '../data/songs'
 import { useVocab, dueWords } from '../utils/vocabBook'
 
@@ -54,6 +56,12 @@ const NAV_GROUPS = [
       { id: 'conjugate', icon: '🔧', zh: '变形器', ko: '활용', desc: '动词 / 形容词变形，含不规则' },
       { id: 'patterns', icon: '🧩', zh: '造句练习', ko: '문형', desc: '换词填空练句型' },
       { id: 'vocab', icon: '⭐', zh: '生词本', ko: '복습', desc: '收藏生词，按遗忘曲线间隔复习' },
+    ],
+  },
+  {
+    title: '动手写',
+    items: [
+      { id: 'worksheets', icon: '🖨', zh: '练习纸', ko: '쓰기', desc: 'A4 打印练习：跟写、看提示写、填空、圈选、连线，20 课每课一页，可看答案' },
     ],
   },
   {
@@ -152,6 +160,7 @@ export default function Dictionary({ speak, stop, slow, setSlow, notices = [] })
   const [activeDrama, setActiveDrama] = useState(dramas[0].id)
   const [activeFolk, setActiveFolk] = useState(tales[0].id)
   const [activeSong, setActiveSong] = useState(songs[0].id)
+  const [activeSheet, setActiveSheet] = useState(worksheets[0].no)
   const [activeSchool, setActiveSchool] = useState(schoolLessons[0].id)
   const [activeAlphabet, setActiveAlphabet] = useState(alphabetGroups[0].id)
   const [activePhonetics, setActivePhonetics] = useState(alphabetGroups[0].id)
@@ -368,6 +377,20 @@ export default function Dictionary({ speak, stop, slow, setSlow, notices = [] })
             <Split nav={<SubNav items={dramas} value={activeDrama} onChange={setActiveDrama} />}>
               <p className="hint lessons-intro">{dramaNotice}</p>
               <DramaView key={currentDrama.id} drama={currentDrama} speak={speak} slow={slow} />
+            </Split>
+          )}
+
+          {section === 'worksheets' && (
+            <Split
+              nav={
+                <SubNav
+                  items={worksheets.map((w) => ({ id: w.no, title: `第 ${w.no} 课 · ${w.title}`, group: w.tag }))}
+                  value={activeSheet}
+                  onChange={setActiveSheet}
+                />
+              }
+            >
+              <WorksheetView key={activeSheet} sheet={worksheets.find((w) => w.no === activeSheet)} />
             </Split>
           )}
 

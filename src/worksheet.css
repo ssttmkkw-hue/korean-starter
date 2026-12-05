@@ -1,0 +1,441 @@
+/* =========================================================
+   A4 练习纸：所有尺寸用 mm，屏幕预览按容器宽度整体缩放（zoom），打印时 1:1
+   ========================================================= */
+
+/* ---------- 屏幕上的工具栏 / 预览 ---------- */
+.ws-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ws-toolbar-gap {
+  flex: 1;
+}
+
+.ws-toolbar .dlg-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.ws-tip {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.ws-stage {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0 8px;
+  background: #e9e7e0;
+  border-radius: 14px;
+}
+
+.ws-stage .ws-sheet {
+  zoom: var(--z, 0.9);
+  box-shadow: 0 4px 24px rgba(40, 36, 20, 0.18);
+}
+
+.ws-print-root {
+  display: none;
+}
+
+/* ---------- 纸面 ---------- */
+.ws-sheet {
+  width: 210mm;
+  height: 296.5mm;
+  padding: 10mm 13mm 8mm;
+  background: #fff;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  gap: 3.2mm;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-align: left;
+}
+
+.ws-sheet small {
+  display: block;
+  font-size: 2.7mm;
+  color: #777;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.ws-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 0.5mm solid #222;
+  padding-bottom: 2mm;
+}
+
+.ws-title {
+  font-size: 6.2mm;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ws-title span {
+  font-size: 4.2mm;
+  font-weight: 500;
+  color: #444;
+}
+
+.ws-goal {
+  font-size: 3.1mm;
+  color: #555;
+  margin-top: 1mm;
+}
+
+.ws-goal em {
+  font-style: normal;
+  background: #222;
+  color: #fff;
+  padding: 0.2mm 1.6mm;
+  border-radius: 1mm;
+  margin-right: 1.5mm;
+  font-size: 2.8mm;
+}
+
+.ws-meta {
+  font-size: 3.3mm;
+  color: #333;
+  white-space: nowrap;
+}
+
+.ws-meta i {
+  display: inline-block;
+  width: 26mm;
+  border-bottom: 0.3mm solid #333;
+  margin: 0 3mm 0 1mm;
+}
+
+.ws-section h3 {
+  margin: 0 0 1.6mm;
+  font-size: 3.7mm;
+  font-weight: 700;
+}
+
+.ws-section h3 b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 5mm;
+  height: 5mm;
+  border-radius: 50%;
+  background: #222;
+  color: #fff;
+  font-size: 3.2mm;
+  margin-right: 1mm;
+}
+
+.ws-grid {
+  display: grid;
+  gap: 1.6mm 5mm;
+}
+
+.ws-grid.cols1 {
+  grid-template-columns: 1fr;
+}
+
+.ws-grid.cols2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ws-grid.cols3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* ---------- 田字格 ---------- */
+.ws-boxes {
+  display: inline-flex;
+}
+
+.ws-box {
+  width: 10mm;
+  height: 10mm;
+  box-sizing: border-box;
+  border: 0.3mm solid #8a8a8a;
+  margin-right: -0.3mm;
+  display: inline-grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 6.6mm;
+  line-height: 1;
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.08mm), #dcdcdc calc(50% - 0.08mm), #dcdcdc calc(50% + 0.08mm), transparent calc(50% + 0.08mm)),
+    linear-gradient(to bottom, transparent calc(50% - 0.08mm), #dcdcdc calc(50% - 0.08mm), #dcdcdc calc(50% + 0.08mm), transparent calc(50% + 0.08mm));
+}
+
+/* 字母 / 音节课：格子放大，方便初学者写 */
+.ws-sheet.big .ws-box {
+  width: 11.5mm;
+  height: 11.5mm;
+  font-size: 7.6mm;
+}
+
+.ws-sheet.big .ws-label {
+  width: 14mm;
+  font-size: 3.1mm;
+}
+
+.ws-sheet.big .ws-trace {
+  gap: 1mm;
+}
+
+/* 跟写行一行要放 label + 6 个格子，格子略小一点才不会挤出右边 */
+.ws-sheet.big .ws-trace .ws-box {
+  width: 10.3mm;
+  height: 10.3mm;
+  font-size: 7mm;
+}
+
+.ws-sheet.big .ws-trace .ws-boxes + .ws-boxes {
+  margin-left: 1mm;
+}
+
+.ws-sheet.big .ws-grid {
+  gap: 2.2mm 4mm;
+}
+
+.ws-free {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5mm;
+}
+
+.ws-box.gray {
+  color: #bdbdbd;
+}
+
+.ws-box.ans,
+.ws-red {
+  color: #d4281c;
+  font-weight: 700;
+}
+
+/* ---------- 各题型 ---------- */
+.ws-trace {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+}
+
+.ws-trace .ws-boxes + .ws-boxes {
+  margin-left: 1.5mm;
+}
+
+.ws-label {
+  width: 20mm;
+  flex-shrink: 0;
+  font-size: 3.3mm;
+  color: #444;
+  line-height: 1.25;
+}
+
+.ws-trace-line {
+  display: grid;
+  grid-template-columns: 24mm 1fr;
+  column-gap: 2mm;
+  align-items: end;
+}
+
+.ws-gray-line {
+  font-size: 6.2mm;
+  color: #bdbdbd;
+  line-height: 1.5;
+  grid-column: 2;
+}
+
+.ws-trace-line .ws-label {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.ws-rule {
+  display: block;
+  grid-column: 2;
+  height: 9.5mm;
+  border-bottom: 0.3mm solid #666;
+  position: relative;
+}
+
+.ws-write {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+
+.ws-q {
+  min-width: 22mm;
+  font-size: 3.8mm;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.ws-write.lines {
+  display: grid;
+  grid-template-columns: 52mm 1fr;
+}
+
+.ws-write.lines .ws-rule {
+  grid-column: 2;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.5mm;
+  font-size: 5.5mm;
+}
+
+.ws-fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.2mm;
+  min-height: 11mm;
+}
+
+.ws-n {
+  width: 4.5mm;
+  font-size: 3.2mm;
+  color: #666;
+}
+
+.ws-t {
+  font-size: 6mm;
+  white-space: pre;
+}
+
+.ws-hint {
+  margin-left: auto;
+  align-self: center;
+}
+
+.ws-circle .ws-q {
+  font-size: 3.5mm;
+  margin-bottom: 0.8mm;
+}
+
+.ws-opts {
+  display: flex;
+  gap: 3.5mm;
+}
+
+.ws-opt {
+  min-width: 11mm;
+  height: 11mm;
+  display: grid;
+  place-items: center;
+  font-size: 7mm;
+  border: 0.3mm dashed transparent;
+  border-radius: 50%;
+  padding: 0 1.4mm;
+}
+
+.ws-opt.on {
+  border: 0.6mm solid #d4281c;
+  color: #d4281c;
+  font-weight: 700;
+}
+
+.ws-match {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+
+.ws-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4mm;
+}
+
+.ws-m-row {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  min-height: 8mm;
+}
+
+.ws-m-row b {
+  width: 5mm;
+  height: 5mm;
+  border-radius: 50%;
+  border: 0.3mm solid #444;
+  display: inline-grid;
+  place-items: center;
+  font-size: 3mm;
+  flex-shrink: 0;
+}
+
+.ws-ko {
+  font-size: 5.6mm;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+.ws-zh {
+  font-size: 4.2mm;
+}
+
+.ws-blank {
+  display: inline-grid;
+  place-items: center;
+  width: 14mm;
+  height: 7mm;
+  border-bottom: 0.3mm solid #666;
+  font-style: normal;
+  font-size: 4.5mm;
+}
+
+.ws-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  border-top: 0.3mm solid #bbb;
+  padding-top: 1.6mm;
+  font-size: 2.9mm;
+  color: #777;
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  .ws-print-root {
+    display: block !important;
+  }
+
+  .ws-print-root .ws-sheet {
+    zoom: 1;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .ws-print-root .ws-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

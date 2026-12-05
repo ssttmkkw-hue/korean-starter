@@ -7,7 +7,8 @@ import './immerse.css'
 import './speak.css'
 import './conj.css'
 import './vocab.css'
-import './layout.css' // 整体版式（侧边栏 / 二级导航 / 响应式），放最后以覆盖旧样式
+import './worksheet.css'
+import './layout.css'// 整体版式（侧边栏 / 二级导航 / 响应式），放最后以覆盖旧样式
 
 function App() {
   const [slow, setSlow] = useState(false)
