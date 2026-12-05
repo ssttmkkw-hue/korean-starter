@@ -1,3 +1,6 @@
+import { schoolLessonsB } from './schoolB.js'
+import { schoolLessonsC } from './schoolC.js'
+
 // 学校课程：按语法点层层推进的"课本式"课程
 // 每课：学习目标 → 语法讲解（形式 / 用法 / 对比 / 常见错误）→ 单词 → 会话 → 练习 → 小结
 // 练习类型：choice 选择填空；order 排列词序；reveal 看中文说韩语（先想后看答案）
@@ -13,7 +16,7 @@ export function exerciseAudio(ex) {
   return ex.ko
 }
 
-export const schoolLessons = [
+const baseLessons = [
   // ================= 第 1 课 =================
   {
     id: 's1',
@@ -1101,3 +1104,5 @@ export const schoolLessons = [
     ],
   },
 ]
+
+export const schoolLessons = [...baseLessons, ...schoolLessonsB, ...schoolLessonsC]

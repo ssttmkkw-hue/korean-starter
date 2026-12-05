@@ -1,5 +1,6 @@
 import DialogueBox from './DialogueBox'
 import LessonReview from './LessonReview'
+import VocabStar from './VocabStar'
 
 // 单节入门课，四个部分：① 先了解 ② 单词 ③ 小对话 ④ 复习
 export default function LessonView({ lesson, speak, slow }) {
@@ -41,11 +42,14 @@ export default function LessonView({ lesson, speak, slow }) {
       <div className="lesson-teach-label">🧰 相关词汇（用到上面的内容，顺便一起认）</div>
       <div className="lesson-words">
         {lesson.words.map((w, i) => (
-          <button key={i} className="letter-word-chip" onClick={() => speak(w.audio || w.ko, { rate })}>
-            <span className="letter-word-ko">{w.ko}</span>
-            <span className="letter-word-ro">{w.ro}</span>
-            <span className="letter-word-zh">{w.zh}</span>
-          </button>
+          <span key={i} className="chip-wrap">
+            <button className="letter-word-chip" onClick={() => speak(w.audio || w.ko, { rate })}>
+              <span className="letter-word-ko">{w.ko}</span>
+              <span className="letter-word-ro">{w.ro}</span>
+              <span className="letter-word-zh">{w.zh}</span>
+            </button>
+            <VocabStar className="vstar-corner" item={{ ko: w.ko, zh: w.zh, ro: w.ro, src: `入门·${lesson.title}` }} />
+          </span>
         ))}
       </div>
 

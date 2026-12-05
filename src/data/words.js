@@ -1,6 +1,10 @@
 // 韩语常用单词库，按主题分类
+// 基础词表在本文件；扩充词与全部例句在 wordsMore.js / wordExamples.js，文件末尾合并导出。
+import { romanize } from '../utils/romanize.js'
+import { wordExamples } from './wordExamples.js'
+import { parseMore } from './wordsMore.js'
 
-export const wordCategories = [
+const baseCategories = [
   {
     id: 'numbers-sino',
     title: '数字（汉字词）',
@@ -514,3 +518,24 @@ export const wordCategories = [
     ],
   },
 ]
+
+// 合并：基础词 + 例句，再追加扩充词 / 新分类
+const merged = baseCategories.map((c) => ({
+  ...c,
+  items: c.items.map((w) => {
+    const ex = wordExamples[c.id]?.[w.ko]
+    return ex ? { ...w, ex } : w
+  }),
+}))
+for (const m of parseMore()) {
+  const items = m.items.map((w) => ({ ko: w.ko, ro: romanize(w.ko), zh: w.zh, ...(w.ex ? { ex: w.ex } : {}) }))
+  const hit = merged.find((c) => c.id === m.id)
+  if (hit) {
+    const have = new Set(hit.items.map((w) => w.ko))
+    hit.items.push(...items.filter((w) => !have.has(w.ko)))
+  } else {
+    merged.push({ id: m.id, title: m.title || m.id, items })
+  }
+}
+
+export const wordCategories = merged

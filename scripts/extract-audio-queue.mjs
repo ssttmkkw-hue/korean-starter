@@ -18,6 +18,8 @@ import { schoolLessons, exerciseAudio } from '../src/data/school.js'
 import { schoolJa } from '../src/data/schoolJa.js'
 import { buildCorpus } from '../src/data/immersion.js'
 import { speakScenarios } from '../src/data/speakScenarios.js'
+import { conjugate } from '../src/utils/conjugate.js'
+import { conjWordGroups } from '../src/data/conjugation.js'
 import { pickParticle } from '../src/utils/hangulCompose.js'
 
 const queue = new Map() // key: `${voice}|${text}` -> {text, voice}
@@ -37,7 +39,10 @@ for (const row of syllableTable.rows) {
 }
 
 for (const c of wordCategories) {
-  for (const w of c.items) add(w.ko, 'F')
+  for (const w of c.items) {
+    add(w.ko, 'F')
+    if (w.ex) add(w.ex[0], 'F')
+  }
 }
 
 for (const c of phraseCategories) {
@@ -105,6 +110,16 @@ for (const p of proverbs) {
 }
 
 for (const it of buildCorpus()) add(it.ko, it.voice)
+
+// 变形器：词典形 + 最常用的 7 种形态预生成语音，其余形态回退浏览器朗读
+const CONJ_AUDIO = ['present', 'past', 'present-formal', 'honor', 'future', 'want', 'because-a']
+for (const g of conjWordGroups) {
+  for (const [ko, , t] of g.words) {
+    add(ko, 'F')
+    const r = conjugate(ko, t)
+    for (const f of r.forms) if (CONJ_AUDIO.includes(f.id)) add(f.ko.replace('?', ''), 'F')
+  }
+}
 
 for (const sc of speakScenarios) {
   add(sc.opening.ko, 'F')

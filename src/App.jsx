@@ -5,6 +5,8 @@ import './App.css'
 import './school.css'
 import './immerse.css'
 import './speak.css'
+import './conj.css'
+import './vocab.css'
 
 function App() {
   const [slow, setSlow] = useState(false)

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import DialogueBox from './DialogueBox'
 import SchoolExercises from './SchoolExercises'
+import VocabStar from './VocabStar'
 import { schoolJa } from '../data/schoolJa'
 
 // 日语对照：用日语来理解这个语法点——一句话对应、两组日韩对照、一条"一样"和一条"不一样"
@@ -156,11 +157,14 @@ export default function SchoolView({ lesson, speak, slow }) {
       <div className="lesson-part-title">🔤 单词（{lesson.vocab.length}个，点击听发音）</div>
       <div className="lesson-words">
         {lesson.vocab.map((w, i) => (
-          <button key={i} className="letter-word-chip" onClick={() => speak(w.ko, { rate })}>
-            <span className="letter-word-ko">{w.ko}</span>
-            <span className="letter-word-ro">{w.ro}</span>
-            <span className="letter-word-zh">{w.zh}</span>
-          </button>
+          <span key={i} className="chip-wrap">
+            <button className="letter-word-chip" onClick={() => speak(w.ko, { rate })}>
+              <span className="letter-word-ko">{w.ko}</span>
+              <span className="letter-word-ro">{w.ro}</span>
+              <span className="letter-word-zh">{w.zh}</span>
+            </button>
+            <VocabStar className="vstar-corner" item={{ ko: w.ko, zh: w.zh, ro: w.ro, src: `学校·${lesson.title}` }} />
+          </span>
         ))}
       </div>
 

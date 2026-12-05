@@ -1,3 +1,4 @@
+import { schoolJaMore } from './schoolJaMore.js'
 // 学校课程的"日语对照"：按课 id → 语法点顺序（和 school.js 里 grammar 数组一一对应）
 // 目的不是讲全，而是让会日语的人一眼抓住"这个就是日语的 X"，只讲最基础的一两个用法
 // 字段：key 一句话对应；pairs 日韩对照例句；same 一样的地方；diff 不一样的地方；extra 可选补充
@@ -190,3 +191,5 @@ export const schoolJa = {
     },
   ],
 }
+
+Object.assign(schoolJa, schoolJaMore)

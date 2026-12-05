@@ -23,10 +23,15 @@ import ProverbList from './ProverbList'
 import SchoolView from './SchoolView'
 import ImmersionPlayer from './ImmersionPlayer'
 import SpeakPractice from './SpeakPractice'
+import ConjugatorView from './ConjugatorView'
+import VocabBookView from './VocabBookView'
+import { useVocab, dueWords } from '../utils/vocabBook'
 
 const SECTIONS = [
   { id: 'lessons', title: '入门课程 · 첫걸음' },
   { id: 'school', title: '学校课程 · 정규 과정' },
+  { id: 'conjugate', title: '变形器 · 활용' },
+  { id: 'vocab', title: '生词本 · 복습' },
   { id: 'immerse', title: '磨耳朵 · 귀 열기' },
   { id: 'speak', title: '开口说 · 말하기' },
   { id: 'alphabet', title: '字母 · 한글' },
@@ -42,11 +47,12 @@ const SECTIONS = [
 ]
 
 function normalizeWord(item) {
-  return { display: item.ko, audio: item.ko, ro: item.ro, meta: item.zh }
+  return { display: item.ko, audio: item.ko, ro: item.ro, meta: item.zh, ex: item.ex }
 }
 
 export default function Dictionary({ speak, stop, slow, setSlow }) {
   const [section, setSection] = useState('lessons')
+  const dueCount = dueWords(useVocab()).length
   const [immersing, setImmersing] = useState(false)
   const [activeLesson, setActiveLesson] = useState(lessons[0].id)
   const [activeDrama, setActiveDrama] = useState(dramas[0].id)
@@ -90,6 +96,7 @@ export default function Dictionary({ speak, stop, slow, setSlow }) {
           >
             {s.title}
             {s.id === 'immerse' && immersing && ' 🎧'}
+            {s.id === 'vocab' && dueCount > 0 && ` (${dueCount})`}
           </button>
         ))}
       </nav>
@@ -278,6 +285,9 @@ export default function Dictionary({ speak, stop, slow, setSlow }) {
       <div style={{ display: section === 'speak' ? 'block' : 'none' }}>
         <SpeakPractice speak={speak} stop={stop} slow={slow} active={section === 'speak'} />
       </div>
+
+      {section === 'conjugate' && <ConjugatorView speak={speak} slow={slow} />}
+      {section === 'vocab' && <VocabBookView speak={speak} slow={slow} />}
 
       {section === 'school' && (
         <>

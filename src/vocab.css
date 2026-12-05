@@ -1,0 +1,408 @@
+/* ---- 星标按钮 ---- */
+.chip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.vstar {
+  border: none;
+  background: transparent;
+  color: #b9b9b9;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 3px;
+}
+
+.vstar:hover {
+  color: #f0a500;
+}
+
+.vstar.on {
+  color: #f0a500;
+}
+
+.vstar-corner {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 2;
+}
+
+/* ---- 生词本 ---- */
+.vocab-book {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.vb-stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vb-stats > div {
+  flex: 1;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vb-stats b {
+  font-size: 24px;
+  color: var(--text-h);
+}
+
+.vb-stats span {
+  font-size: 12px;
+  color: #777;
+}
+
+.vb-stats .hot b {
+  color: #e0523a;
+}
+
+.vb-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.vb-tab {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.vb-tab.on {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.vb-btn {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.vb-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.vb-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.vb-btn small {
+  font-size: 10px;
+  color: #888;
+}
+
+.vb-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.vb-btn.big {
+  padding: 10px 24px;
+  font-size: 15px;
+}
+
+.vb-btn.know {
+  border-color: #4caf7d;
+  color: #2c7d55;
+}
+
+.vb-btn.fuzzy {
+  border-color: #e0a030;
+  color: #9a6a10;
+}
+
+.vb-btn.forget {
+  border-color: #e0523a;
+  color: #b8321e;
+}
+
+.vb-start {
+  text-align: center;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.vb-tip {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.vb-progress {
+  position: relative;
+  height: 20px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  font-size: 11px;
+  text-align: center;
+  line-height: 20px;
+  color: #444;
+}
+
+.vb-progress-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-bg);
+  transition: width 0.2s;
+}
+
+.vb-progress span {
+  position: relative;
+}
+
+.vb-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 28px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.vb-card-ko {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.vb-card-src {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.vb-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.vb-ro {
+  color: var(--accent);
+  font-style: italic;
+  font-size: 14px;
+}
+
+.vb-zh {
+  font-size: 22px;
+  color: #333;
+}
+
+.vb-ex {
+  border: none;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.vb-ex-zh {
+  font-size: 12px;
+  color: #777;
+}
+
+.vb-grades {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.vb-grades .vb-btn {
+  min-width: 96px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.vb-done {
+  text-align: center;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.vb-done-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.vb-list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.vb-list-tools input[type='text'],
+.vb-list-tools input:not([type]) {
+  flex: 1;
+  min-width: 160px;
+}
+
+.vb-list-tools input,
+.vb-list-tools select,
+.vb-add input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--card-bg);
+}
+
+.vb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.vb-item-ko {
+  border: none;
+  background: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-h);
+  cursor: pointer;
+  min-width: 90px;
+  text-align: left;
+}
+
+.vb-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.vb-item-zh {
+  font-size: 13px;
+}
+
+.vb-item-ro {
+  color: var(--accent);
+  font-style: italic;
+  font-size: 11px;
+  margin-right: 4px;
+}
+
+.vb-item-ex {
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vb-item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 11px;
+  color: #888;
+}
+
+.vb-box {
+  border-radius: 10px;
+  padding: 0 7px;
+  background: #eee;
+  color: #555;
+}
+
+.vb-box.b0 { background: #fde3dd; color: #b8321e; }
+.vb-box.b1, .vb-box.b2 { background: #fff0d1; color: #9a6a10; }
+.vb-box.b3, .vb-box.b4 { background: #dff3e7; color: #2c7d55; }
+.vb-box.b5 { background: #c9ecd8; color: #1f6a44; }
+
+.vb-del {
+  border: none;
+  background: none;
+  color: #bbb;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.vb-del:hover {
+  color: #e0523a;
+}
+
+.vb-empty {
+  text-align: center;
+  color: #888;
+  padding: 30px 10px;
+  font-size: 13px;
+}
+
+.vb-add {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vb-add-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.vb-add-row input {
+  flex: 1;
+}
+
+.vb-msg {
+  font-size: 12px;
+  color: #2c7d55;
+}
