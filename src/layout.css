@@ -474,6 +474,24 @@ body {
   display: none;
 }
 
+/* ---- 歌曲页 ---- */
+.song-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.song-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.song .song-tip {
+  margin-top: 16px;
+}
+
 /* =========================================================
    平板：图标窄栏 + 顶部横滑二级导航
    ========================================================= */

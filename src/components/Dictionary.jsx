@@ -25,6 +25,8 @@ import ImmersionPlayer from './ImmersionPlayer'
 import SpeakPractice from './SpeakPractice'
 import ConjugatorView from './ConjugatorView'
 import VocabBookView from './VocabBookView'
+import SongView from './SongView'
+import { songs } from '../data/songs'
 import { useVocab, dueWords } from '../utils/vocabBook'
 
 // 侧边栏导航：按学习用途分组
@@ -68,6 +70,7 @@ const NAV_GROUPS = [
       { id: 'story', icon: '📖', zh: '留学故事', ko: '이야기', desc: '第一视角文字游戏' },
       { id: 'dramas', icon: '📺', zh: '韩剧学韩语', ko: '드라마', desc: '经典台词里的语法与表达' },
       { id: 'folk', icon: '🏮', zh: '传统故事', ko: '옛이야기', desc: '民间故事、谚语、民谣' },
+      { id: 'songs', icon: '🎵', zh: '歌曲学习', ko: '노래', desc: '20 首经典韩语歌：歌名拆解、主题词汇、原创例句（不收歌词）' },
     ],
   },
 ]
@@ -148,6 +151,7 @@ export default function Dictionary({ speak, stop, slow, setSlow, notices = [] })
   const [activeLesson, setActiveLesson] = useState(lessons[0].id)
   const [activeDrama, setActiveDrama] = useState(dramas[0].id)
   const [activeFolk, setActiveFolk] = useState(tales[0].id)
+  const [activeSong, setActiveSong] = useState(songs[0].id)
   const [activeSchool, setActiveSchool] = useState(schoolLessons[0].id)
   const [activeAlphabet, setActiveAlphabet] = useState(alphabetGroups[0].id)
   const [activePhonetics, setActivePhonetics] = useState(alphabetGroups[0].id)
@@ -364,6 +368,23 @@ export default function Dictionary({ speak, stop, slow, setSlow, notices = [] })
             <Split nav={<SubNav items={dramas} value={activeDrama} onChange={setActiveDrama} />}>
               <p className="hint lessons-intro">{dramaNotice}</p>
               <DramaView key={currentDrama.id} drama={currentDrama} speak={speak} slow={slow} />
+            </Split>
+          )}
+
+          {section === 'songs' && (
+            <Split
+              nav={
+                <SubNav
+                  items={songs.map((s) => ({ id: s.id, title: `${s.artist} · ${s.title}` }))}
+                  value={activeSong}
+                  onChange={setActiveSong}
+                />
+              }
+            >
+              <p className="hint lessons-intro">
+                韩语歌词受版权保护，本站不收录歌词；每首歌讲歌名、主题词汇和原创例句，想看歌词可跳转到官方平台。《아리랑》是公共领域民谣，歌词完整收录。
+              </p>
+              <SongView key={activeSong} song={songs.find((s) => s.id === activeSong)} speak={speak} slow={slow} />
             </Split>
           )}
 

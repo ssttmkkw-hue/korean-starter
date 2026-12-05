@@ -14,6 +14,7 @@ import { storyChapters } from '../src/data/story.js'
 import { lessons } from '../src/data/lessons.js'
 import { dramas } from '../src/data/dramas.js'
 import { dramaScenes } from '../src/data/dramaScenes.js'
+import { songs } from '../src/data/songs.js'
 import { tales, proverbs, heritages } from '../src/data/folk.js'
 import { schoolLessons, exerciseAudio } from '../src/data/school.js'
 import { schoolJa } from '../src/data/schoolJa.js'
@@ -87,6 +88,13 @@ for (const lesson of lessons) {
   for (const d of lesson.dialogues) {
     for (const line of d.lines) add(line.ko, line.speaker === 'A' ? 'F' : 'M')
   }
+}
+
+for (const s of songs) {
+  add(s.title, 'F')
+  for (const v of s.vocab) add(v.ko, 'F')
+  for (const x of s.examples) add(x.ko, 'F')
+  for (const l of s.lyrics) add(l.ko, 'F')
 }
 
 for (const list of Object.values(dramaScenes)) {
