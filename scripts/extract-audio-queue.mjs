@@ -13,6 +13,7 @@ import { letterPhonetics } from '../src/data/letterPhonetics.js'
 import { storyChapters } from '../src/data/story.js'
 import { lessons } from '../src/data/lessons.js'
 import { dramas } from '../src/data/dramas.js'
+import { dramaScenes } from '../src/data/dramaScenes.js'
 import { tales, proverbs, heritages } from '../src/data/folk.js'
 import { schoolLessons, exerciseAudio } from '../src/data/school.js'
 import { schoolJa } from '../src/data/schoolJa.js'
@@ -85,6 +86,13 @@ for (const lesson of lessons) {
   for (const item of lesson.words) add(item.audio || item.ko, 'F')
   for (const d of lesson.dialogues) {
     for (const line of d.lines) add(line.ko, line.speaker === 'A' ? 'F' : 'M')
+  }
+}
+
+for (const list of Object.values(dramaScenes)) {
+  for (const s of list) {
+    for (const l of s.lines) add(l.ko, l.speaker === 'A' ? 'F' : 'M')
+    for (const v of s.extra.vocab) add(v.ko, 'F')
   }
 }
 

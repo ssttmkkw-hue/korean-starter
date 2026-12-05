@@ -1,4 +1,6 @@
 import { dramaNotice } from '../data/dramas'
+import { dramaScenes } from '../data/dramaScenes'
+import DialogueBox from './DialogueBox'
 
 const CONF = {
   ok: { icon: '✅', label: '在韩国媒体报道中查到原文' },
@@ -9,6 +11,7 @@ const CONF = {
 // 一部韩剧：介绍 → 文化小知识 → 经典台词（含语言点、关键词）→ 仿写练习
 export default function DramaView({ drama, speak, slow }) {
   const rate = slow ? 0.6 : 1
+  const scenes = dramaScenes[drama.id] || []
 
   return (
     <div className="drama">
@@ -87,6 +90,20 @@ export default function DramaView({ drama, speak, slow }) {
           )
         })}
       </div>
+
+      {scenes.length > 0 && (
+        <>
+          <div className="lesson-part-title">🎭 场景再现（本站原创对话，共 {scenes.length} 场）</div>
+          <p className="lesson-part-hint">
+            借用这部剧的情境和说话风格，由本站自己写的完整对话，不是原剧台词。点单句重听，"播放对话"整段听，"显示翻译"看罗马音和中文；A 是女声，B 是男声。
+          </p>
+          <div className="drama-scenes">
+            {scenes.map((s) => (
+              <DialogueBox key={s.id} dialogue={s} speak={speak} slow={slow} />
+            ))}
+          </div>
+        </>
+      )}
 
       <div className="lesson-part-title">✍️ 仿写练习（本站自己写的，不是原剧台词）</div>
       <p className="lesson-part-hint">用同样的句型换个内容，练到能自己说出来。</p>

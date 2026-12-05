@@ -9,7 +9,7 @@ export default function DialogueBox({ dialogue, speak, slow }) {
   const [showTranslation, setShowTranslation] = useState(false)
   const [playing, setPlaying] = useState(false)
   const rate = slow ? 0.6 : 1
-  const extra = dialogueExtras[dialogue.id]
+  const extra = dialogue.extra || dialogueExtras[dialogue.id]
 
   // 每次"播放对话"拿一个令牌；令牌变了（被取消/重新播放/卸载）旧的回调全部作废
   const tokenRef = useRef(0)
